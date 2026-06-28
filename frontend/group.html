@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Group | SplitEasy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-receipt"></i>
+      <div><span>SplitEasy</span><small>Bill Splitter</small></div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="create-group.html"><i class="fas fa-plus-circle"></i> Create Group</a></li>
+      <li class="active"><a href="group.html"><i class="fas fa-users"></i> My Groups</a></li>
+      <li><a href="expense.html"><i class="fas fa-file-invoice-dollar"></i> Add Expense</a></li>
+      <li><a href="settle.html"><i class="fas fa-handshake"></i> Settle Up</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+    </ul>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <span id="sidebarName">Loading...</span>
+        <small id="sidebarEmail"></small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="groupNameTitle">Group</span>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-sm" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <div class="page-header">
+        <div>
+          <h2 id="groupNameH2">Group Details</h2>
+          <p id="groupDescP" style="color:var(--text-muted);font-size:13px"></p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <a href="index.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> Back</a>
+          <button class="btn btn-primary" onclick="goAddExpense()">
+            <i class="fas fa-plus"></i> Add Expense
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+
+        <!-- Members & Balances -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-users"></i> Members & Balances</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Paid</th>
+                  <th>Owes</th>
+                  <th>Balance</th>
+                </tr>
+              </thead>
+              <tbody id="membersBody">
+                <tr class="empty-row"><td colspan="4">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Summary -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-pie"></i> Group Summary</h3>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border)">
+                <span style="color:var(--text-muted);font-size:14px">Total Spent</span>
+                <strong id="totalSpent" style="font-size:18px">₹0</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border)">
+                <span style="color:var(--text-muted);font-size:14px">Total Members</span>
+                <strong id="totalMembers" style="font-size:18px">0</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span style="color:var(--text-muted);font-size:14px">Per Person Share</span>
+                <strong id="perPerson" style="font-size:18px;color:var(--primary)">₹0</strong>
+              </div>
+            </div>
+            <div style="margin-top:20px">
+              <a id="settleLink" href="settle.html" class="btn btn-success btn-block">
+                <i class="fas fa-handshake"></i> Settle Up
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Expenses List -->
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <h3><i class="fas fa-file-invoice-dollar"></i> Expenses</h3>
+          <button class="btn btn-primary btn-sm" onclick="goAddExpense()">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Paid By</th>
+                <th>Amount</th>
+                <th>Per Person</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="expensesBody">
+              <tr class="empty-row"><td colspan="6">No expenses yet. Add your first expense!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script src="js/utils.js"></script>
+<script src="js/group.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Group | SplitEasy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-receipt"></i>
+      <div><span>SplitEasy</span><small>Bill Splitter</small></div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li class="active"><a href="create-group.html"><i class="fas fa-plus-circle"></i> Create Group</a></li>
+      <li><a href="group.html"><i class="fas fa-users"></i> My Groups</a></li>
+      <li><a href="expense.html"><i class="fas fa-file-invoice-dollar"></i> Add Expense</a></li>
+      <li><a href="settle.html"><i class="fas fa-handshake"></i> Settle Up</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+    </ul>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <span id="sidebarName">Loading...</span>
+        <small id="sidebarEmail"></small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title">Create Group</span>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-sm" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page-header">
+        <div>
+          <h2>Create a New Group</h2>
+          <p>Add a group for your trip, flat, or any shared expense</p>
+        </div>
+        <a href="index.html" class="btn btn-ghost">
+          <i class="fas fa-arrow-left"></i> Back
+        </a>
+      </div>
+
+      <div class="card profile-card">
+        <div class="card-header">
+          <h3><i class="fas fa-users"></i> Group Details</h3>
+        </div>
+        <div class="card-body">
+
+          <div class="form-group">
+            <label>Group Name *</label>
+            <input type="text" id="groupName" placeholder="e.g. Goa Trip, Flat Expenses, Office Lunch"/>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="groupDesc" rows="2" placeholder="What is this group for?"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+            <select id="groupCategory">
+              <option value="trip">🏖️ Trip / Travel</option>
+              <option value="flat">🏠 Flat / Home</option>
+              <option value="food">🍕 Food / Dining</option>
+              <option value="office">💼 Office</option>
+              <option value="other">📦 Other</option>
+            </select>
+          </div>
+
+          <div class="divider">Add Members</div>
+
+          <!-- Members list -->
+          <div id="membersList">
+            <div class="member-row" style="display:flex;gap:10px;margin-bottom:10px">
+              <input type="text" placeholder="Member name" class="member-name" style="flex:1"/>
+              <input type="email" placeholder="Email (optional)" class="member-email" style="flex:1"/>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost btn-sm" onclick="addMemberRow()" style="margin-bottom:8px">
+            <i class="fas fa-plus"></i> Add Another Member
+          </button>
+
+          <p style="font-size:12px;color:var(--text-muted);margin-top:4px">
+            <i class="fas fa-info-circle"></i> You are automatically added as a member
+          </p>
+
+          <div class="form-footer">
+            <a href="index.html" class="btn btn-ghost">Cancel</a>
+            <button class="btn btn-primary" onclick="createGroup()">
+              <i class="fas fa-check"></i> Create Group
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/utils.js"></script>
+<script src="js/group.js"></script>
+</body>
+</html>

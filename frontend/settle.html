@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settle Up | SplitEasy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-receipt"></i>
+      <div><span>SplitEasy</span><small>Bill Splitter</small></div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="create-group.html"><i class="fas fa-plus-circle"></i> Create Group</a></li>
+      <li><a href="group.html"><i class="fas fa-users"></i> My Groups</a></li>
+      <li><a href="expense.html"><i class="fas fa-file-invoice-dollar"></i> Add Expense</a></li>
+      <li class="active"><a href="settle.html"><i class="fas fa-handshake"></i> Settle Up</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+    </ul>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <span id="sidebarName">Loading...</span>
+        <small id="sidebarEmail"></small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title">Settle Up</span>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-sm" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page-header">
+        <div>
+          <h2>Settle Up</h2>
+          <p>See who owes whom and mark payments as done</p>
+        </div>
+      </div>
+
+      <!-- Group selector -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-body" style="padding:16px 22px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <label style="font-size:14px;font-weight:600;white-space:nowrap">Select Group:</label>
+            <select id="groupSelect" onchange="loadSettlements()" style="flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;outline:none">
+              <option value="">-- Choose a group --</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settlements -->
+      <div id="settlementSection" style="display:none">
+
+        <!-- Who owes whom -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header">
+            <h3><i class="fas fa-exchange-alt"></i> Who Pays Whom</h3>
+            <span id="settledCount" class="badge badge-green"></span>
+          </div>
+          <div class="card-body">
+            <div class="settle-list" id="settleList">
+              <!-- settlements rendered here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- All settled message -->
+        <div id="allSettledMsg" style="display:none;text-align:center;padding:40px;color:var(--success)">
+          <i class="fas fa-check-circle" style="font-size:48px;margin-bottom:12px;display:block"></i>
+          <h3 style="font-size:18px;font-weight:700">All Settled! 🎉</h3>
+          <p style="color:var(--text-muted);margin-top:6px;font-size:14px">Everyone is even. No pending payments.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script src="js/utils.js"></script>
+<script src="js/settle.js"></script>
+</body>
+</html>

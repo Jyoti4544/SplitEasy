@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | SplitEasy</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-receipt"></i>
+      <div>
+        <span>SplitEasy</span>
+        <small>Bill Splitter</small>
+      </div>
+    </div>
+    <ul class="sidebar-nav">
+      <li class="active"><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="create-group.html"><i class="fas fa-plus-circle"></i> Create Group</a></li>
+      <li><a href="group.html"><i class="fas fa-users"></i> My Groups</a></li>
+      <li><a href="expense.html"><i class="fas fa-file-invoice-dollar"></i> Add Expense</a></li>
+      <li><a href="settle.html"><i class="fas fa-handshake"></i> Settle Up</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+    </ul>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <span id="sidebarName">Loading...</span>
+        <small id="sidebarEmail"></small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-right">
+        <span style="font-size:13px;color:var(--text-muted)" id="topDate"></span>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <h4 id="statGroups">0</h4>
+            <p>Total Groups</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon yellow"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div class="stat-info">
+            <h4 id="statExpenses">0</h4>
+            <p>Total Expenses</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-arrow-up"></i></div>
+          <div class="stat-info">
+            <h4 id="statYouOwe">₹0</h4>
+            <p>You Owe</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-arrow-down"></i></div>
+          <div class="stat-info">
+            <h4 id="statOwedToYou">₹0</h4>
+            <p>Owed to You</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- YOUR GROUPS -->
+      <div class="page-header">
+        <div>
+          <h2>Your Groups</h2>
+          <p>Click on a group to see expenses and balances</p>
+        </div>
+        <a href="create-group.html" class="btn btn-primary">
+          <i class="fas fa-plus"></i> New Group
+        </a>
+      </div>
+
+      <div class="groups-grid" id="groupsGrid">
+        <div style="color:var(--text-muted);font-size:14px;padding:20px">Loading groups...</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script src="js/utils.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
